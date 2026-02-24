@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDV Pro - EMPORIO SUPER JEOVAR</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Custom Title Bar -->
+    <header class="title-bar">
+        <div class="brand">
+            <span class="logo-box">PDV</span>
+            <h1>EMPORIO SUPER JEOVAR</h1>
+            <span class="version">| PDV Pro v1.0.0</span>
+        </div>
+        <div class="window-info">
+            <div class="user-status" id="adminTrigger" style="cursor: pointer;">
+                <i class="icon-user"></i>
+                Administrador (admin)
+            </div>
+            <div class="window-controls">
+                <button id="minimizeBtn" class="control-btn">─</button>
+                <button id="closeBtn" class="control-btn close">✕</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <div class="left-panel">
+            <div class="status-banner">
+                CAIXA LIVRE
+            </div>
+
+            <div class="table-container">
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th width="8%">ITEM</th>
+                            <th width="15%">CÓDIGO</th>
+                            <th width="42%">DESCRIÇÃO</th>
+                            <th width="10%">QTD</th>
+                            <th width="10%">UNITÁRIO</th>
+                            <th width="15%">TOTAL</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartTableBody">
+                        <!-- Items injected here -->
+                    </tbody>
+                </table>
+                <div class="empty-state" id="emptyState">
+                    Nenhum produto na venda atual
+                </div>
+            </div>
+
+            <div class="search-section">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="productSearch"
+                        placeholder="Passe o código de barras ou digite o nome do produto..." autofocus>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="input-card">
+                <label>PREÇO ITEM</label>
+                <div class="large-display">0,00</div>
+            </div>
+
+            <div class="row">
+                <div class="input-card half">
+                    <label>QUANTIDADE</label>
+                    <div class="medium-display">0.00</div>
+                </div>
+                <div class="input-card half">
+                    <label>PRODUTOS</label>
+                    <div class="medium-display">0</div>
+                </div>
+            </div>
+
+            <div class="input-card">
+                <label>SUBTOTAL</label>
+                <div class="large-display">0,00</div>
+            </div>
+
+            <div class="total-purchase-card">
+                <label>TOTAL DA COMPRA</label>
+                <div class="final-display" id="totalDisplay">0,00</div>
+            </div>
+
+            <div class="operators-info">
+                <p>👤 Operador: Administrador <span class="align-right">Caixa: 001</span></p>
+                <p>🕒 <span id="currentDateTime">16:10:53 | 21/02/2026</span></p>
+                <p><span class="status-dot"></span> Status NFC-e: Normal</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shortcut Footer -->
+    <footer class="shortcuts-footer">
+        <button class="shortcut-btn">
+            <small>F3</small>
+            <span class="icon">+</span>
+            <span>NOVA VENDA</span>
+        </button>
+        <button class="shortcut-btn">
+            <small>F4</small>
+            <span class="icon">🗑</span>
+            <span>CANCELAR ITEM</span>
+        </button>
+        <button class="shortcut-btn active">
+            <small>F5</small>
+            <span class="icon">$</span>
+            <span>PAGAMENTO</span>
+        </button>
+        <button class="shortcut-btn">
+            <small>F6</small>
+            <span class="icon">✕</span>
+            <span>CANCELAR VENDA</span>
+        </button>
+        <button class="shortcut-btn">
+            <small>F7</small>
+            <span class="icon">+</span>
+            <span>MULTIPLICAR (*)</span>
+        </button>
+        <button class="shortcut-btn">
+            <small>F9</small>
+            <span class="icon">👤</span>
+            <span>CPF / CLIENTE</span>
+        </button>
+        <button class="shortcut-btn">
+            <small>F10</small>
+            <span class="icon">🔍</span>
+            <span>CONSULTAR PREÇO</span>
+        </button>
+        <button class="shortcut-btn">
+            <small>F11</small>
+            <span class="icon">─</span>
+            <span>DESCONTO ITEM</span>
+        </button>
+        <button class="shortcut-btn">
+            <small>F12</small>
+            <span class="icon">🕒</span>
+            <span>PEDIDO / ESPERA</span>
+        </button>
+        <button class="shortcut-btn">
+            <small>R</small>
+            <span class="icon">💳</span>
+            <span>RECEBIMENTO</span>
+        </button>
+    </footer>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="modal-overlay" style="display: none;">
+        <div class="admin-panel">
+            <header class="modal-header">
+                <h2>PAINEL ADMINISTRATIVO</h2>
+                <button class="close-modal" id="closeAdminBtn">✕</button>
+            </header>
+
+            <div class="admin-body">
+                <nav class="admin-sidebar">
+                    <button class="menu-item active" data-tab="ops-caixa">OPERACIONAL CAIXA</button>
+                    <button class="menu-item" data-tab="fiscal">FISCAL</button>
+                    <button class="menu-item" data-tab="config">CONFIGURAÇÕES</button>
+                </nav>
+
+                <div class="admin-content">
+                    <div id="ops-caixa" class="tab-content active">
+                        <h3>OPERACIONAL DE CAIXA</h3>
+                        <div class="grid-buttons">
+                            <button class="action-btn" id="btnAbertura">
+                                <span class="icon">🔓</span>
+                                <span class="label">Abertura de Caixa</span>
+                            </button>
+                            <button class="action-btn" id="btnSuprimento">
+                                <span class="icon">📥</span>
+                                <span class="label">Suprimento</span>
+                            </button>
+                            <button class="action-btn" id="btnSangria">
+                                <span class="icon">📤</span>
+                                <span class="label">Sangria</span>
+                            </button>
+                            <button class="action-btn" id="btnFechamento">
+                                <span class="icon">🔒</span>
+                                <span class="label">Fechamento</span>
+                            </button>
+                            <button class="action-btn" id="btnGaveta">
+                                <span class="icon">📂</span>
+                                <span class="label">Abrir Gaveta</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="fiscal" class="tab-content">
+                        <h3>MÓDULO FISCAL</h3>
+                        <div class="grid-buttons">
+                            <button class="action-btn">
+                                <span class="icon">📄</span>
+                                <span class="label">Vendas Emitidas</span>
+                            </button>
+                            <button class="action-btn">
+                                <span class="icon">✂️</span>
+                                <span class="label">Inutilização NFC-e</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="config" class="tab-content">
+                        <h3>CONFIGURAÇÕES</h3>
+                        <div class="grid-buttons">
+                            <button class="action-btn">
+                                <span class="icon">⚖️</span>
+                                <span class="label">Configurar Balança</span>
+                            </button>
+                            <button class="action-btn">
+                                <span class="icon">⚙️</span>
+                                <span class="label">Parâmetros do Sistema</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>
